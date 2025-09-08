@@ -6,7 +6,6 @@
 #include <stdlib.h>
 
 #define ALPHABET_SIZE 26
-#define MAX_HEIGHT 10
 
 // Function prototypes
 void process_input(int counts[]);
@@ -43,7 +42,7 @@ void process_input(int counts[]) {
     }
 }
 
-// Print counts in format "a: 3"
+// Print counts
 void print_counts(const int counts[]) {
     printf("Counts:\n");
     for (int i = 0; i < ALPHABET_SIZE; i++) {
@@ -54,7 +53,7 @@ void print_counts(const int counts[]) {
     printf("\n");
 }
 
-// Print percentages in format "a: 30.0%"
+// Print percentages
 void print_percents(const int counts[]) {
     int total = 0;
     for (int i = 0; i < ALPHABET_SIZE; i++) {
@@ -65,13 +64,13 @@ void print_percents(const int counts[]) {
     for (int i = 0; i < ALPHABET_SIZE; i++) {
         if (counts[i] > 0) {
             double percent = (100.0 * counts[i]) / total;
-            printf("%c: %.1f%%\n", 'a' + i, percent);  // exactly 1 decimal
+            printf("%c: %.1f%%\n", 'a' + i, percent);
         }
     }
     printf("\n");
 }
 
-// Print histogram scaled to 10 rows
+// Print histogram (scaled so tallest bar = 10)
 void print_histogram(const int counts[]) {
     int max_count = 0;
     for (int i = 0; i < ALPHABET_SIZE; i++) {
@@ -80,24 +79,30 @@ void print_histogram(const int counts[]) {
         }
     }
 
-    if (max_count == 0) {
-        return;  // no letters found
-    }
-
-    for (int row = MAX_HEIGHT; row > 0; row--) {
+    printf("Chart:\n");
+    for (int row = 10; row > 0; row--) {
         for (int i = 0; i < ALPHABET_SIZE; i++) {
-            int bar_height = (counts[i] * MAX_HEIGHT) / max_count;  // truncate
-            if (bar_height >= row) {
-                printf("#");
+            if (counts[i] > 0) {
+                int bar_height = (counts[i] * 10) / max_count;
+                if (bar_height >= row) {
+                    printf("# ");
+                } else {
+                    printf("  ");
+                }
             } else {
-                printf(" ");
+                printf("  ");
             }
         }
         printf("\n");
     }
 
+    // print labels
     for (int i = 0; i < ALPHABET_SIZE; i++) {
-        printf("%c", 'a' + i);
+        if (counts[i] > 0) {
+            printf("%c ", 'a' + i);
+        } else {
+            printf("  ");
+        }
     }
     printf("\n");
 }
